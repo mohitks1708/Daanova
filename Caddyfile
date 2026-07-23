@@ -1,0 +1,4 @@
+daanova.live, www.daanova.live {
+	encode zstd gzip
+	reverse_proxy application:5001
+}

@@ -44,8 +44,30 @@ services:
       S3_BUCKET: ${S3_BUCKET:?S3_BUCKET is required}
       S3_REGION: ${S3_REGION:?S3_REGION is required}
       S3_FORCE_PATH_STYLE: "false"
+    expose:
+      - "5001"
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+
+  reverse-proxy:
+    image: caddy:2-alpine
+    pull_policy: always
+    restart: unless-stopped
+    depends_on:
+      application:
+        condition: service_healthy
     ports:
-      - 127.0.0.1:5001:5001
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
     security_opt:
       - no-new-privileges:true
     logging:
@@ -56,3 +78,5 @@ services:
 
 volumes:
   postgres_data:
+  caddy_data:
+  caddy_config:
