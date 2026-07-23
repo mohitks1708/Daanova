@@ -1,2 +1,6 @@
 .DS_Store
 *.log
+
+# Production deployment secrets
+.env
+.env.production
