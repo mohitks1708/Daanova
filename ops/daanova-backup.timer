@@ -1,0 +1,11 @@
+[Unit]
+Description=Run the Daanova database backup every day
+
+[Timer]
+OnCalendar=*-*-* 02:30:00 UTC
+Persistent=true
+RandomizedDelaySec=300
+Unit=daanova-backup.service
+
+[Install]
+WantedBy=timers.target

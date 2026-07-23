@@ -90,6 +90,68 @@ Before a database release:
 4. check `/health/database`;
 5. test login and one read-only page for every role.
 
+## College-demo database backups
+
+The low-cost EC2 deployment runs PostgreSQL in the production Compose stack.
+The `ops/backup-database.sh` script creates a PostgreSQL custom-format backup,
+uploads it to the private S3 bucket under `database-backups/`, and deletes the
+temporary local copy even if the upload fails.
+
+The script uses the EC2 instance role. Do not create AWS access keys.
+
+Install the backup service and timer on the EC2 instance:
+
+```bash
+sudo apt-get update
+sudo apt-get install -y awscli
+sudo install -m 0644 ops/daanova-backup.service /etc/systemd/system/daanova-backup.service
+sudo install -m 0644 ops/daanova-backup.timer /etc/systemd/system/daanova-backup.timer
+sudo systemctl daemon-reload
+sudo systemctl enable --now daanova-backup.timer
+```
+
+Run and inspect a backup manually:
+
+```bash
+sudo systemctl start daanova-backup.service
+sudo systemctl status daanova-backup.service --no-pager
+sudo journalctl -u daanova-backup.service --no-pager -n 50
+```
+
+Configure an S3 lifecycle rule for the `database-backups/` prefix that expires
+objects after 14 days. This bounds storage usage while retaining daily recovery
+points.
+
+To restore a selected backup, first take the application offline and download
+the chosen object without printing credentials:
+
+```bash
+cd /opt/daanova
+set -a
+source .env.production
+set +a
+aws s3 cp \
+  "s3://${S3_BUCKET}/database-backups/SELECTED_BACKUP.dump" \
+  /tmp/daanova-restore.dump \
+  --region "${S3_REGION}" \
+  --only-show-errors
+docker compose --env-file .env.production -f docker-compose.production.yml stop application
+docker compose --env-file .env.production -f docker-compose.production.yml exec -T database \
+  pg_restore \
+  --username "${POSTGRES_USER}" \
+  --dbname "${POSTGRES_DB}" \
+  --clean \
+  --if-exists \
+  --no-owner \
+  --no-privileges \
+  < /tmp/daanova-restore.dump
+rm -f /tmp/daanova-restore.dump
+unset POSTGRES_DB POSTGRES_USER POSTGRES_PASSWORD CLIENT_ORIGINS S3_BUCKET S3_REGION
+docker compose --env-file .env.production -f docker-compose.production.yml up -d application
+```
+
+Only perform a restore after selecting and verifying the intended backup.
+
 ## First Admin account
 
 Supply `ADMIN_NAME`, `ADMIN_EMAIL`, `ADMIN_PHONE`, and `ADMIN_PASSWORD` through
