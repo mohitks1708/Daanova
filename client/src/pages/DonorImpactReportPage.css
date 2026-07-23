@@ -1,0 +1,35 @@
+.donor-impact-page { display: block; min-height: 100vh; padding: 50px 28px 90px; background: #f4f1e9; text-align: left; }
+.donor-impact-page .impact-report-shell { width: min(100%, 1100px); gap: 22px; margin: auto; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+.donor-impact-page .impact-back-link { width: fit-content; font-size: 12px; }
+.donor-impact-page .impact-report-heading { padding: 45px; background: #0d4f3a; color: white; }
+.donor-impact-page .impact-report-heading h1 { max-width: 780px; margin-top: 13px; color: #fff; font-family: Georgia, serif; font-size: clamp(41px, 5vw, 64px); font-weight: 500; line-height: 1.05; letter-spacing: -.04em; }
+.donor-impact-page .impact-report-heading > div > p:last-child { margin-top: 15px; color: #c6d9d0; font-size: 12px; }
+.donor-impact-page .impact-eyebrow { color: #e3ac50; font-size: 10px; font-weight: 900; letter-spacing: .15em; }
+.donor-impact-page .impact-status { background: #edbd61; color: #174432; }
+.donor-impact-page .donor-impact-story, .donor-impact-page .impact-evidence-panel { padding: 34px; border: 1px solid #ddd9d0; border-radius: 0; background: #fffdf8; }
+.donor-impact-page .donor-impact-story h2, .donor-impact-page .impact-evidence-panel h2 { color: #153f31; font-family: Georgia, serif; font-size: 32px; font-weight: 500; }
+.donor-impact-page .donor-impact-story > p { color: #59665f; font-size: 16px; line-height: 1.8; }
+.donor-impact-page .donor-impact-details { gap: 1px; background: #ddd9d0; }
+.donor-impact-page .donor-impact-details div { padding: 17px; background: #f5f1e8; }
+.donor-impact-page .donor-impact-details dt { font-size: 9px; font-weight: 900; }
+.donor-impact-page .donor-impact-details dd { margin-top: 7px; color: #193f32; font-weight: 800; }
+.donor-impact-page .beneficiary-story { padding: 22px; border-left: 3px solid #d2a24e; border-radius: 0; background: #faf3e5; }
+.donor-impact-page .beneficiary-story h3 { color: #654e25; font-family: Georgia, serif; font-size: 22px; font-weight: 500; }
+.donor-evidence-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; }
+.donor-evidence-heading > span { color: #727b76; font-size: 11px; }
+.donor-impact-page .impact-evidence-list article { justify-content: flex-start; padding: 16px; border-radius: 0; }
+.donor-evidence-file-icon { display: grid; width: 44px; height: 44px; flex: 0 0 auto; place-items: center; background: #e5eee8; color: #176044 !important; font-size: 9px !important; font-weight: 900; }
+.donor-impact-page .impact-evidence-list article > div { flex: 1; }
+.donor-impact-page .impact-secondary-link { min-height: 42px; align-content: center; margin-left: auto; border-radius: 5px; font-size: 11px; }
+.donor-evidence-empty { margin-top: 20px; padding: 24px; background: #f4f1e9; }
+.donor-evidence-empty h3 { margin: 0; color: #25483b; font-family: Georgia, serif; font-size: 21px; }
+.donor-evidence-empty p { margin-top: 7px; color: #6d7671; font-size: 12px; }
+.donor-impact-disclaimer { margin-top: 22px !important; padding: 15px; border-left: 3px solid #c8a463; background: #f7f1e5; color: #6d665c !important; font-size: 10px !important; line-height: 1.65; }
+.donor-impact-state { display: grid; min-height: 65vh; place-content: center; justify-items: center; gap: 10px; text-align: center; }
+.donor-impact-state > span { width: 34px; height: 34px; border: 3px solid #dce8e1; border-top-color: #176448; border-radius: 50%; animation: donor-impact-spin .8s linear infinite; }
+.donor-impact-state h1 { margin: 0; color: #153f31; font-family: Georgia, serif; font-size: 34px; font-weight: 500; }
+.donor-impact-state p { max-width: 500px; color: #6c7570; font-size: 13px; }
+.donor-impact-state a { color: #176448; font-weight: 900; }
+@keyframes donor-impact-spin { to { transform: rotate(360deg); } }
+@media (max-width: 650px) { .donor-impact-page { padding: 35px 18px 70px; } .donor-impact-page .impact-report-heading { align-items: flex-start; flex-direction: column; padding: 29px 20px; } .donor-impact-page .donor-impact-story, .donor-impact-page .impact-evidence-panel { padding: 24px 19px; } .donor-evidence-heading { align-items: flex-start; flex-direction: column; } .donor-impact-page .impact-evidence-list article { align-items: stretch; } .donor-impact-page .impact-secondary-link { width: 100%; margin-left: 0; text-align: center; } }
+@media (prefers-reduced-motion: reduce) { .donor-impact-state > span { animation: none; } }

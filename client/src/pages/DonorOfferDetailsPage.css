@@ -1,0 +1,61 @@
+.donor-detail-main { display: block; min-height: 100vh; padding: 0; background: #f4f1e9; text-align: left; }
+.donor-detail-main h1, .donor-detail-main h2 { margin: 0; color: #163f31; font-family: Georgia, serif; font-weight: 500; }
+.donor-detail-main p { margin: 0; }
+.donor-detail-shell { max-width: 1320px; margin: auto; padding: 40px 28px 90px; }
+.donor-detail-back { color: #356b57; font-size: 13px; font-weight: 800; text-decoration: none; }
+.donor-detail-hero { display: flex; align-items: end; justify-content: space-between; gap: 40px; margin-top: 27px; padding: 45px; background: #0d4f3a; color: #fff; }
+.donor-detail-kicker { color: #c28b32 !important; font-size: 10px !important; font-weight: 900; letter-spacing: .15em; text-transform: uppercase; }
+.donor-detail-hero .donor-detail-kicker { color: #edbd61 !important; }
+.donor-detail-status { display: inline-flex; margin-top: 20px; padding: 6px 10px; border-radius: 999px; background: #e7efe9; color: #245d47; font-size: 10px; font-weight: 900; text-transform: uppercase; }
+.donor-detail-status--rejected, .donor-detail-status--cancelled { background: #f7ded9; color: #9c392f; }
+.donor-detail-status--completed { background: #d9eee3; color: #136347; }
+.donor-detail-hero h1 { max-width: 780px; margin-top: 15px; color: #fffdf8; font-size: clamp(39px, 4.3vw, 61px); line-height: 1.05; letter-spacing: -.04em; }
+.donor-detail-hero > div > p:last-child { margin-top: 14px; color: #c9ddd4; font-size: 14px; }
+.donor-detail-quantity { display: grid; min-width: 190px; justify-items: center; padding: 25px; border: 1px solid rgba(255,255,255,.18); background: rgba(0,0,0,.08); }
+.donor-detail-quantity span { color: #b9cec5; font-size: 10px; font-weight: 800; text-transform: uppercase; }
+.donor-detail-quantity strong { margin-top: 4px; color: #edbd61; font-family: Georgia, serif; font-size: 52px; font-weight: 500; }
+.donor-detail-quantity small { color: #e0e9e5; }
+.donor-detail-layout { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(290px, .55fr); gap: 22px; margin-top: 22px; }
+.donor-detail-content { display: grid; gap: 22px; }
+.donor-detail-card, .donor-detail-side section, .donor-detail-cancel { padding: 30px; border: 1px solid #ddd9d0; background: #fffdf8; }
+.donor-detail-card h2, .donor-detail-side h2 { margin-top: 10px; font-size: 29px; }
+.donor-detail-timeline { display: grid; grid-template-columns: repeat(5, 1fr); margin: 34px 0 0; padding: 0; list-style: none; }
+.donor-detail-timeline li { position: relative; display: grid; justify-items: center; text-align: center; }
+.donor-detail-timeline li::before { position: absolute; top: 16px; right: 50%; left: -50%; height: 2px; background: #dfe3df; content: ''; }
+.donor-detail-timeline li:first-child::before { display: none; }
+.donor-detail-timeline li > span { position: relative; z-index: 1; display: grid; width: 34px; height: 34px; place-items: center; border: 2px solid #d7ddd8; border-radius: 50%; background: #fffdf8; color: #8c9691; font-size: 11px; }
+.donor-detail-timeline li.is-reached::before, .donor-detail-timeline li.is-reached > span { border-color: #267354; background: #267354; color: #fff; }
+.donor-detail-timeline li.is-reached::before { background: #267354; }
+.donor-detail-timeline li div { margin-top: 10px; }
+.donor-detail-timeline strong { display: block; color: #27493d; font-size: 11px; }
+.donor-detail-timeline time { display: block; margin-top: 5px; color: #858d89; font-size: 9px; }
+.donor-detail-stopped { margin-top: 25px; padding: 17px; border-left: 3px solid #ba5146; background: #f9e8e4; }
+.donor-detail-stopped strong { color: #88382f; font-size: 13px; }
+.donor-detail-stopped p { margin-top: 6px; color: #795f5b; font-size: 12px; }
+.donor-detail-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; margin: 27px 0; background: #ddd9d0; }
+.donor-detail-grid div { padding: 17px; background: #f6f2e9; }
+.donor-detail-grid dt { color: #78817d; font-size: 9px; font-weight: 900; text-transform: uppercase; }
+.donor-detail-grid dd { margin: 7px 0 0; color: #193f32; font-size: 14px; font-weight: 800; }
+.donor-detail-note { margin-top: 12px; padding: 17px; border: 1px solid #e1ddd5; }
+.donor-detail-note strong { color: #36564a; font-size: 11px; text-transform: uppercase; }
+.donor-detail-note p { margin-top: 7px; color: #65706b; font-size: 13px; line-height: 1.6; }
+.donor-detail-note--ngo { border-left: 3px solid #d2a353; background: #faf4e8; }
+.donor-detail-side { display: grid; align-content: start; gap: 15px; }
+.donor-detail-side section > p:not(.donor-detail-kicker) { margin-top: 12px; color: #6b746f; font-size: 12px; line-height: 1.6; }
+.donor-detail-side a:not(.donor-detail-impact) { display: inline-block; margin-top: 17px; color: #176448; font-size: 12px; font-weight: 900; }
+.donor-detail-impact { display: flex; min-height: 58px; align-items: center; justify-content: space-between; padding: 17px 20px; background: #d6a84f; color: #153d30; font-size: 13px; font-weight: 900; text-decoration: none; }
+.donor-detail-cancel strong { color: #4e443f; font-size: 13px; }
+.donor-detail-cancel p { margin-top: 8px; color: #7a706b; font-size: 11px; line-height: 1.5; }
+.donor-detail-cancel button { width: 100%; min-height: 44px; margin-top: 15px; border: 1px solid #bd5d52; background: transparent; color: #9d4036; }
+.donor-detail-message { margin-top: 18px; padding: 14px; font-size: 13px; }
+.donor-detail-message--success { background: #e2f1e8; color: #176044; }
+.donor-detail-message--error { background: #fae5e1; color: #963c33; }
+.donor-detail-state { display: grid; min-height: 70vh; place-content: center; justify-items: center; gap: 10px; padding: 30px; text-align: center; }
+.donor-detail-state > span { width: 34px; height: 34px; border: 3px solid #dce8e1; border-top-color: #176448; border-radius: 50%; animation: donor-detail-spin .8s linear infinite; }
+.donor-detail-state h1 { font-size: 32px; }
+.donor-detail-state p { color: #6b746f; font-size: 14px; }
+.donor-detail-state a { color: #176448; font-weight: 800; }
+@keyframes donor-detail-spin { to { transform: rotate(360deg); } }
+@media (max-width: 850px) { .donor-detail-layout { grid-template-columns: 1fr; } .donor-detail-hero { align-items: flex-start; flex-direction: column; } .donor-detail-quantity { width: 100%; } }
+@media (max-width: 620px) { .donor-detail-shell { padding: 25px 18px 70px; } .donor-detail-hero { padding: 28px 20px; } .donor-detail-timeline { grid-template-columns: 1fr; gap: 0; } .donor-detail-timeline li { grid-template-columns: 34px 1fr; justify-items: start; gap: 13px; padding-bottom: 22px; text-align: left; } .donor-detail-timeline li::before { top: -22px; bottom: auto; left: 16px; width: 2px; height: 22px; } .donor-detail-timeline li div { margin-top: 2px; } .donor-detail-grid { grid-template-columns: 1fr; } .donor-detail-card, .donor-detail-side section, .donor-detail-cancel { padding: 23px 19px; } }
+@media (prefers-reduced-motion: reduce) { .donor-detail-state > span { animation: none; } }

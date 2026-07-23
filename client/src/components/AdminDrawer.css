@@ -1,0 +1,10 @@
+.admin-drawer-backdrop { position:fixed; inset:0; z-index:100; display:flex; justify-content:flex-end; background:rgba(12,31,25,.48); backdrop-filter:blur(3px); }
+.admin-drawer { width:min(560px,100%); height:100%; overflow-y:auto; background:#fffdf8; box-shadow:-24px 0 70px rgba(12,31,25,.22); animation:admin-drawer-enter 220ms ease-out; }
+.admin-drawer-header { position:sticky; top:0; z-index:2; display:flex; align-items:flex-start; justify-content:space-between; gap:18px; padding:25px 28px; border-bottom:1px solid #ded8ca; background:rgba(255,253,248,.96); backdrop-filter:blur(12px); }
+.admin-drawer-header p { margin:0 0 5px; color:#b28420; font-size:11px; font-weight:900; letter-spacing:.12em; text-transform:uppercase; }
+.admin-drawer-header h2 { margin:0; color:#173d31; font-family:Georgia,serif; font-size:29px; }
+.admin-drawer-close { display:grid; place-items:center; width:40px; height:40px; margin:0; padding:0; border:1px solid #cad6ce; border-radius:50%; color:#173d31; background:#fff; font-size:27px; line-height:1; }
+.admin-drawer-content { display:grid; gap:22px; padding:28px; }
+@keyframes admin-drawer-enter { from{transform:translateX(45px);opacity:.5} to{transform:translateX(0);opacity:1} }
+@media(max-width:600px){.admin-drawer{width:100%}.admin-drawer-header,.admin-drawer-content{padding:21px}}
+@media(prefers-reduced-motion:reduce){.admin-drawer{animation:none}}

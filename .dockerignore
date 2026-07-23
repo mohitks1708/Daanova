@@ -1,0 +1,11 @@
+.git
+.DS_Store
+**/.DS_Store
+**/node_modules
+**/dist
+**/.env
+**/.env.*
+!**/.env.example
+server/storage/private/**
+!server/storage/private/**/.gitkeep
+*.log

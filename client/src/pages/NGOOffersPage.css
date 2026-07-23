@@ -1,0 +1,301 @@
+.ngo-offers-main {
+  justify-content: flex-start;
+  text-align: left;
+  background: #f6f3eb;
+}
+
+.ngo-offers-shell {
+  width: min(100%, 1180px);
+  display: grid;
+  gap: 23px;
+  padding: 32px;
+  border: 1px solid #dbe5df;
+  border-radius: 22px;
+  background: #ffffff;
+  box-shadow: 0 12px 30px rgba(23, 107, 77, 0.08);
+}
+
+.ngo-offer-workflow { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:17px 20px; overflow-x:auto; border:1px solid #d9d4c8; border-radius:14px; background:#f7f4ec; color:#52635b; white-space:nowrap; }
+.ngo-offer-workflow span { display:flex; align-items:center; gap:8px; font-size:13px; font-weight:800; }
+.ngo-offer-workflow strong { display:grid; place-items:center; width:26px; height:26px; border-radius:50%; color:#fff; background:#176b4d; }.ngo-offer-workflow i{color:#b28420;font-style:normal}
+
+.ngo-offers-heading,
+.ngo-offer-card-heading,
+.ngo-offer-actions,
+.ngo-offer-pagination {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.ngo-offers-heading h1 {
+  margin: 4px 0 8px;
+  font-size: clamp(34px, 5vw, 48px);
+}
+
+.ngo-offers-eyebrow,
+.ngo-offer-category {
+  color: #176b4d;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.ngo-offers-eyebrow {
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ngo-offers-count,
+.ngo-offer-status {
+  flex-shrink: 0;
+  padding: 7px 11px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.ngo-offers-count,
+.ngo-offer-status--received,
+.ngo-offer-status--completed {
+  background: #e8f6ee;
+  color: #176b4d;
+}
+
+.ngo-offer-status--requested,
+.ngo-offer-status--accepted,
+.ngo-offer-status--in_progress {
+  background: #fff3cd;
+  color: #7a5b00;
+}
+
+.ngo-offer-status--rejected,
+.ngo-offer-status--cancelled {
+  background: #fff1f0;
+  color: #b42318;
+}
+
+.ngo-offer-filters {
+  display: grid;
+  grid-template-columns: 190px minmax(260px, 1fr) auto auto;
+  align-items: end;
+  gap: 13px;
+  padding: 18px;
+  border-radius: 10px;
+  background: #f7faf7;
+}
+
+.ngo-offer-filters > div,
+.ngo-offer-decision-panel {
+  display: grid;
+  gap: 7px;
+}
+
+.ngo-offer-filters label,
+.ngo-offer-decision-panel label {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.ngo-offer-filters input,
+.ngo-offer-filters select,
+.ngo-offer-decision-panel textarea {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid #9ca3af;
+  border-radius: 8px;
+  background: #ffffff;
+  font: inherit;
+}
+
+.ngo-offer-secondary-button {
+  border: 1px solid #176b4d;
+  background: #ffffff;
+  color: #176b4d;
+}
+
+.ngo-offer-list {
+  display: grid;
+  gap: 19px;
+}
+
+.ngo-offer-card,
+.ngo-offers-empty {
+  padding: 23px;
+  border: 1px solid #dbe5df;
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 0 12px 30px rgba(24,61,48,.06);
+}
+
+.ngo-offer-card h2,
+.ngo-offers-empty h2 {
+  margin: 5px 0;
+  color: #176b4d;
+}
+
+.ngo-offer-information {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px;
+  margin: 20px 0;
+}
+
+.ngo-offer-information section {
+  padding: 16px;
+  border-radius: 9px;
+  background: #f2f8f4;
+}
+
+.ngo-offer-information h3 {
+  margin: 0 0 13px;
+  color: #176b4d;
+}
+
+.ngo-offer-information dl {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+}
+
+.ngo-offer-information dl div {
+  display: grid;
+  gap: 3px;
+}
+
+.ngo-offer-information dt {
+  color: #6b7280;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.ngo-offer-information dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.ngo-offer-notes {
+  display: grid;
+  gap: 9px;
+}
+
+.ngo-offer-notes p {
+  padding: 11px;
+  border-radius: 7px;
+  background: #ffffff;
+  font-size: 15px;
+}
+
+.ngo-offer-timeline {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin: 20px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ngo-offer-timeline li {
+  display: grid;
+  gap: 5px;
+  padding: 10px;
+  border-top: 4px solid #d1d5db;
+  color: #6b7280;
+  font-size: 12px;
+}
+
+.ngo-offer-timeline .timeline-complete {
+  border-color: #176b4d;
+  color: #176b4d;
+}
+
+.ngo-offer-actions {
+  justify-content: flex-start;
+  margin-top: 12px;
+}
+
+.ngo-offer-danger-button {
+  background: #b42318;
+}
+
+.ngo-offer-danger-button:hover {
+  background: #8f1c13;
+}
+
+.ngo-receipt-panel,
+.ngo-impact-reminder {
+  margin-top: 18px;
+  padding: 15px;
+  border-radius: 9px;
+  background: #fff8e6;
+  color: #7a5b00;
+}
+
+.ngo-receipt-panel p,
+.ngo-impact-reminder {
+  color: inherit;
+  font-size: 15px;
+}
+
+.ngo-impact-reminder {
+  display: grid;
+  gap: 10px;
+}
+
+.ngo-impact-reminder p {
+  color: inherit;
+  font-size: 15px;
+}
+
+.ngo-impact-reminder a {
+  color: #176b4d;
+  font-weight: 700;
+}
+
+.ngo-offer-message {
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+.ngo-offer-message--success {
+  background: #eef8f2;
+  color: #176b4d;
+}
+
+.ngo-offer-message--error {
+  background: #fff1f0;
+  color: #b42318;
+}
+
+.ngo-offer-pagination {
+  align-items: center;
+  justify-content: center;
+}
+
+.ngo-offer-actions button:disabled,
+.ngo-receipt-panel button:disabled,
+.ngo-offer-pagination button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+@media (max-width: 760px) {
+  .ngo-offers-shell {
+    padding: 22px;
+  }
+
+  .ngo-offers-heading,
+  .ngo-offer-card-heading,
+  .ngo-offer-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .ngo-offer-filters,
+  .ngo-offer-information,
+  .ngo-offer-timeline {
+    grid-template-columns: 1fr;
+  }
+}

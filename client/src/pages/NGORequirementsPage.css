@@ -1,0 +1,342 @@
+.ngo-requirements-main {
+  justify-content: flex-start;
+  text-align: left;
+}
+
+.ngo-requirements-shell {
+  width: min(100%, 1050px);
+  display: grid;
+  gap: 26px;
+  padding: 32px;
+  border: 1px solid #dbe5df;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 12px 30px rgba(23, 107, 77, 0.08);
+}
+
+.ngo-requirements-heading,
+.requirement-list-heading,
+.requirement-card-heading,
+.requirement-progress > div,
+.requirement-actions {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.ngo-requirements-heading h1 {
+  margin: 4px 0 8px;
+  font-size: clamp(34px, 5vw, 48px);
+}
+
+.requirements-eyebrow {
+  color: #176b4d;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.requirements-count,
+.requirement-category,
+.requirement-status {
+  flex-shrink: 0;
+  padding: 7px 11px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.requirements-count,
+.requirement-category {
+  background: #eef8f2;
+  color: #176b4d;
+}
+
+.requirement-status--open,
+.requirement-status--in_progress {
+  background: #fff3cd;
+  color: #7a5b00;
+}
+
+.requirement-status--fulfilled {
+  background: #e8f6ee;
+  color: #176b4d;
+}
+
+.requirement-status--closed {
+  background: #eef2f0;
+  color: #4b5563;
+}
+
+.requirement-create-panel,
+.requirement-list-panel,
+.requirement-card,
+.requirements-empty-state {
+  padding: 24px;
+  border: 1px solid #dbe5df;
+  border-radius: 11px;
+  background: #fbfdfb;
+}
+
+.requirement-create-panel h2,
+.requirement-list-panel h2,
+.requirement-card h3,
+.requirements-empty-state h3 {
+  margin: 0 0 7px;
+  color: #176b4d;
+}
+
+.requirement-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px;
+  margin-top: 22px;
+}
+
+.requirement-field {
+  display: grid;
+  gap: 7px;
+}
+
+.requirement-field--full {
+  grid-column: 1 / -1;
+}
+
+.requirement-field label,
+.requirement-list-heading label {
+  color: #1f2937;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.requirement-field input,
+.requirement-field select,
+.requirement-field textarea,
+.requirement-list-heading select {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid #9ca3af;
+  border-radius: 8px;
+  background: #ffffff;
+  font: inherit;
+}
+
+.requirement-field input:focus,
+.requirement-field select:focus,
+.requirement-field textarea:focus,
+.requirement-list-heading select:focus {
+  border-color: #176b4d;
+  outline: 3px solid #f2b84b;
+  outline-offset: 2px;
+}
+
+.requirement-form > button {
+  grid-column: 1 / -1;
+}
+
+.requirement-list-heading {
+  align-items: end;
+  margin-bottom: 22px;
+}
+
+.requirement-list-heading > div {
+  display: grid;
+  gap: 7px;
+}
+
+.requirement-list-heading .requirement-list-controls {
+  display: flex;
+  align-items: end;
+  gap: 12px;
+}
+
+.requirement-search > div {
+  display: flex;
+}
+
+.requirement-search input {
+  min-width: 220px;
+  padding: 11px 12px;
+  border: 1px solid #9ca3af;
+  border-radius: 8px 0 0 8px;
+  font: inherit;
+}
+
+.requirement-search button {
+  border-radius: 0 8px 8px 0;
+}
+
+.requirement-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 16px;
+  padding-top: 15px;
+  border-top: 1px solid #dbe5df;
+  color: #52635b;
+  font-size: 14px;
+}
+
+.requirement-card-meta a {
+  color: #176b4d;
+  font-weight: 800;
+}
+
+.requirement-list,
+.requirement-details,
+.requirement-progress {
+  display: grid;
+  gap: 16px;
+}
+
+.requirement-card-heading h3 {
+  margin-top: 10px;
+  font-size: 23px;
+}
+
+.requirement-card > p {
+  margin-top: 15px;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.requirement-details {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 20px 0;
+}
+
+.requirement-details div {
+  display: grid;
+  gap: 4px;
+}
+
+.requirement-details dt {
+  color: #6b7280;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.requirement-details dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.requirement-progress {
+  padding: 16px;
+  border-radius: 9px;
+  background: #f2f8f4;
+}
+
+.requirement-progress span {
+  color: #4b5563;
+  font-size: 14px;
+}
+
+.requirement-progress progress {
+  width: 100%;
+  height: 12px;
+  accent-color: #176b4d;
+}
+
+.requirement-actions {
+  justify-content: flex-start;
+  margin-top: 18px;
+}
+
+.requirement-danger-button {
+  background: #b42318;
+}
+
+.requirement-danger-button:hover {
+  background: #8f1c13;
+}
+
+.requirement-secondary-button {
+  border: 1px solid #176b4d;
+  background: #ffffff;
+  color: #176b4d;
+}
+
+.requirement-secondary-button:hover {
+  background: #eef8f2;
+}
+
+.requirement-edit-form {
+  padding-top: 20px;
+  border-top: 1px solid #dbe5df;
+}
+
+.requirements-message {
+  padding: 13px;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+.requirements-message p {
+  color: inherit;
+  font-size: 15px;
+}
+
+.requirements-message--success {
+  background: #eef8f2;
+  color: #176b4d;
+}
+
+.requirements-message--error {
+  background: #fff1f0;
+  color: #b42318;
+}
+
+.requirement-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 22px;
+}
+
+.requirement-form button:disabled,
+.requirement-actions button:disabled,
+.requirement-pagination button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+@media (max-width: 700px) {
+  .ngo-requirements-shell {
+    padding: 22px;
+  }
+
+  .ngo-requirements-heading,
+  .requirement-list-heading,
+  .requirement-card-heading,
+  .requirement-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .requirement-list-heading .requirement-list-controls,
+  .requirement-card-meta {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .requirement-search input {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .requirement-form,
+  .requirement-details {
+    grid-template-columns: 1fr;
+  }
+
+  .requirement-field--full,
+  .requirement-form > button {
+    grid-column: auto;
+  }
+}

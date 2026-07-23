@@ -1,0 +1,29 @@
+.ngo-requirement-detail-main { align-items: flex-start; background: #f6f3eb; text-align: left; }
+.ngo-requirement-detail-shell { width: min(1180px, 100%); margin: 0 auto; padding: 42px 24px 72px; }
+.ngo-detail-back { display: inline-block; margin-bottom: 24px; color: #176b4d; font-weight: 800; }
+.ngo-detail-hero { display: flex; align-items: flex-start; justify-content: space-between; gap: 32px; padding: 38px; border-radius: 24px; color: #fff; background: linear-gradient(135deg, #0e4d38, #176b4d); box-shadow: 0 24px 60px rgba(14,77,56,.18); }
+.ngo-detail-hero h1 { max-width: 760px; margin: 8px 0 14px; color: #fff; font-family: Georgia, serif; font-size: clamp(34px,5vw,58px); line-height: 1.05; }
+.ngo-detail-hero p { max-width: 760px; color: rgba(255,255,255,.82); line-height: 1.7; }
+.ngo-detail-eyebrow { color: #d7a93b; font-size: 12px; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
+.ngo-detail-status { flex: 0 0 auto; padding: 9px 13px; border: 1px solid rgba(255,255,255,.28); border-radius: 999px; background: rgba(255,255,255,.12); font-size: 13px; font-weight: 800; }
+.ngo-detail-layout { display: grid; grid-template-columns: minmax(0,1fr) 320px; gap: 24px; margin-top: 24px; }
+.ngo-detail-primary { display: grid; gap: 24px; }
+.ngo-detail-progress-card,.ngo-detail-information,.ngo-detail-actions { padding: 28px; border: 1px solid #ded8ca; border-radius: 20px; background: #fff; }
+.ngo-detail-progress-card > div:first-child { display:flex; justify-content:space-between; gap:20px; }
+.ngo-detail-progress-card strong { color:#176b4d; font-size:28px; }
+.ngo-detail-progress { height: 12px; margin: 18px 0 24px; overflow:hidden; border-radius:999px; background:#e7ece8; }
+.ngo-detail-progress span { display:block; height:100%; border-radius:inherit; background:linear-gradient(90deg,#176b4d,#52a77d); }
+.ngo-detail-progress-card dl,.ngo-detail-information dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; margin:0; }
+.ngo-detail-progress-card dl div,.ngo-detail-information dl div { display:grid; gap:5px; }
+.ngo-detail-progress-card dt,.ngo-detail-information dt { color:#6b756e; font-size:12px; font-weight:800; text-transform:uppercase; }
+.ngo-detail-progress-card dd,.ngo-detail-information dd { margin:0; font-weight:700; overflow-wrap:anywhere; }
+.ngo-detail-information h2,.ngo-detail-actions h2 { margin:0 0 20px; color:#173d31; font-family:Georgia,serif; }
+.ngo-detail-full { grid-column:1/-1; }
+.ngo-detail-actions { align-self:start; position:sticky; top:98px; display:grid; gap:13px; }
+.ngo-detail-actions a,.ngo-detail-actions button { display:block; width:100%; padding:13px 16px; border-radius:10px; text-align:center; font-weight:800; }
+.ngo-detail-actions .ngo-detail-secondary { border:1px solid #176b4d; color:#176b4d; background:#fff; }
+.ngo-detail-actions button { border:1px solid #c6473a; color:#a12c22; background:#fff5f3; }
+.ngo-detail-note { padding-top:12px; border-top:1px solid #e4dfd4; color:#657168; font-size:13px; line-height:1.55; }
+.ngo-detail-success,.ngo-detail-alert { margin-top:18px; padding:13px 16px; border-radius:10px; }
+.ngo-detail-success { color:#176b4d; background:#e9f6ee; }.ngo-detail-alert{color:#a12c22;background:#fff1ef;}
+@media(max-width:800px){.ngo-detail-layout{grid-template-columns:1fr}.ngo-detail-actions{position:static}.ngo-detail-hero{flex-direction:column;padding:28px}.ngo-detail-progress-card dl,.ngo-detail-information dl{grid-template-columns:1fr}.ngo-detail-full{grid-column:auto}}

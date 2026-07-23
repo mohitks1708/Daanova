@@ -1,0 +1,382 @@
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  moduleFormat         = "esm"
+  importFileExtension = "ts"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum UserRole {
+  DONOR
+  NGO
+  ADMIN
+}
+
+enum AccountStatus {
+  ACTIVE
+  SUSPENDED
+  DEACTIVATED
+}
+
+enum NgoCategory {
+  EDUCATION
+  HEALTHCARE
+  ANIMAL_WELFARE
+  DISASTER_RELIEF
+  COMMUNITY_DEVELOPMENT
+  ENVIRONMENT
+  OTHER
+}
+
+enum NgoVerificationStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  SUSPENDED
+}
+
+enum NgoDocumentType {
+  REGISTRATION_CERTIFICATE
+  TAX_EXEMPTION_CERTIFICATE
+  IDENTITY_PROOF
+  ADDRESS_PROOF
+  ANNUAL_REPORT
+  OTHER
+}
+
+enum NgoDocumentReviewStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum NotificationType {
+  NGO_VERIFICATION_APPROVED
+  NGO_VERIFICATION_REJECTED
+  NGO_VERIFICATION_SUSPENDED
+  DONATION_STATUS_UPDATED
+  IMPACT_REPORT_PUBLISHED
+  SYSTEM
+}
+
+enum AdminActionType {
+  DOCUMENT_APPROVED
+  DOCUMENT_REJECTED
+  NGO_APPROVED
+  NGO_REJECTED
+  NGO_SUSPENDED
+  USER_SUSPENDED
+  USER_REACTIVATED
+  REQUIREMENT_CLOSED
+}
+
+enum AdminTargetType {
+  NGO_DOCUMENT
+  NGO
+  USER
+  REQUIREMENT
+  DONATION
+}
+
+enum RequirementCategory {
+  CLOTHES
+  BOOKS
+  FOOD
+  MEDICINES
+  STATIONERY
+  EDUCATIONAL_MATERIAL
+  OTHER
+}
+
+enum RequirementUrgency {
+  LOW
+  MEDIUM
+  HIGH
+  EMERGENCY
+}
+
+enum RequirementStatus {
+  OPEN
+  IN_PROGRESS
+  FULFILLED
+  CLOSED
+}
+
+enum DonationOfferStatus {
+  REQUESTED
+  ACCEPTED
+  IN_PROGRESS
+  RECEIVED
+  COMPLETED
+  REJECTED
+  CANCELLED
+}
+
+enum DonationDeliveryMethod {
+  DONOR_DROP_OFF
+  NGO_PICKUP
+  COURIER
+}
+
+enum DonationItemCondition {
+  NEW
+  LIKE_NEW
+  GOOD
+  USABLE
+}
+
+enum ImpactReportStatus {
+  DRAFT
+  PUBLISHED
+}
+
+enum ImpactEvidenceType {
+  PHOTO
+  BILL
+  RECEIPT
+  REPORT
+  OTHER
+}
+
+model User {
+  id            String        @id @default(uuid()) @db.Uuid
+  name          String
+  email         String        @unique
+  phone         String
+  passwordHash  String        @map("password_hash")
+  role          UserRole
+  accountStatus AccountStatus @default(ACTIVE) @map("account_status")
+  emailVerified Boolean       @default(false) @map("email_verified")
+  createdAt     DateTime      @default(now()) @map("created_at")
+  updatedAt     DateTime      @updatedAt @map("updated_at")
+
+  donorProfile        DonorProfile?
+  ngoProfile          NgoProfile?  @relation("NgoOwner")
+  verifiedNgoProfiles NgoProfile[] @relation("NgoVerifier")
+  reviewedNgoDocuments NgoDocument[] @relation("NgoDocumentReviewer")
+  notifications       Notification[]
+  adminActionLogs      AdminActionLog[] @relation("AdminActionActor")
+  sessions            Session[]
+  donationOffers      DonationOffer[] @relation("DonationOfferDonor")
+
+  @@map("users")
+}
+
+model DonorProfile {
+  id              String   @id @default(uuid()) @db.Uuid
+  userId          String   @unique @map("user_id") @db.Uuid
+  city            String
+  state           String
+  profileImageUrl String?  @map("profile_image_url")
+  createdAt       DateTime @default(now()) @map("created_at")
+  updatedAt       DateTime @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("donor_profiles")
+}
+
+model NgoProfile {
+  id                  String                @id @default(uuid()) @db.Uuid
+  userId              String                @unique @map("user_id") @db.Uuid
+  organizationName    String                @map("organization_name")
+  registrationNumber  String                @unique @map("registration_number")
+  yearEstablished     Int?                  @map("year_established")
+  category            NgoCategory
+  description         String?
+  address             String
+  city                String
+  state               String
+  websiteUrl          String?               @map("website_url")
+  logoUrl             String?               @map("logo_url")
+  verificationStatus  NgoVerificationStatus @default(PENDING) @map("verification_status")
+  verificationRemarks String?               @map("verification_remarks")
+  verifiedAt          DateTime?             @map("verified_at")
+  verifiedById        String?               @map("verified_by_id") @db.Uuid
+  createdAt           DateTime              @default(now()) @map("created_at")
+  updatedAt           DateTime              @updatedAt @map("updated_at")
+
+  user       User  @relation("NgoOwner", fields: [userId], references: [id], onDelete: Cascade)
+  verifiedBy User? @relation("NgoVerifier", fields: [verifiedById], references: [id], onDelete: SetNull)
+  documents  NgoDocument[]
+  notifications Notification[]
+  donationRequirements DonationRequirement[]
+  impactReports DonationImpactReport[]
+
+  @@map("ngo_profiles")
+}
+
+model DonationRequirement {
+  id                String              @id @default(uuid()) @db.Uuid
+  ngoId             String              @map("ngo_id") @db.Uuid
+  title             String
+  category          RequirementCategory
+  description       String
+  quantityNeeded    Int                 @map("quantity_needed")
+  quantityFulfilled Int                 @default(0) @map("quantity_fulfilled")
+  unit              String
+  urgency           RequirementUrgency  @default(MEDIUM)
+  deadline          DateTime?
+  deliveryAddress   String              @map("delivery_address")
+  city              String
+  state             String
+  status            RequirementStatus   @default(OPEN)
+  createdAt         DateTime            @default(now()) @map("created_at")
+  updatedAt         DateTime            @updatedAt @map("updated_at")
+
+  ngo NgoProfile @relation(fields: [ngoId], references: [id], onDelete: Cascade)
+  donationOffers DonationOffer[]
+
+  @@index([ngoId, status])
+  @@index([category, status])
+  @@index([city, state])
+  @@index([deadline])
+  @@map("donation_requirements")
+}
+
+model DonationOffer {
+  id                 String                 @id @default(uuid()) @db.Uuid
+  requirementId      String                 @map("requirement_id") @db.Uuid
+  donorId            String                 @map("donor_id") @db.Uuid
+  quantityOffered    Int                    @map("quantity_offered")
+  itemCondition      DonationItemCondition  @map("item_condition")
+  itemDescription    String                 @map("item_description")
+  donorMessage       String?                @map("donor_message")
+  deliveryMethod     DonationDeliveryMethod @map("delivery_method")
+  pickupAddress      String?                @map("pickup_address")
+  status             DonationOfferStatus    @default(REQUESTED)
+  ngoResponseRemarks String?                @map("ngo_response_remarks")
+  acceptedAt         DateTime?              @map("accepted_at")
+  inProgressAt       DateTime?              @map("in_progress_at")
+  receivedAt         DateTime?              @map("received_at")
+  completedAt        DateTime?              @map("completed_at")
+  rejectedAt         DateTime?              @map("rejected_at")
+  cancelledAt        DateTime?              @map("cancelled_at")
+  createdAt          DateTime               @default(now()) @map("created_at")
+  updatedAt          DateTime               @updatedAt @map("updated_at")
+
+  requirement DonationRequirement @relation(fields: [requirementId], references: [id], onDelete: Cascade)
+  donor       User                @relation("DonationOfferDonor", fields: [donorId], references: [id], onDelete: Cascade)
+  impactReport DonationImpactReport?
+
+  @@index([requirementId, status])
+  @@index([donorId, status])
+  @@index([status, createdAt])
+  @@map("donation_offers")
+}
+
+model DonationImpactReport {
+  id                 String             @id @default(uuid()) @db.Uuid
+  offerId            String             @unique @map("offer_id") @db.Uuid
+  ngoId              String             @map("ngo_id") @db.Uuid
+  usageTitle         String             @map("usage_title")
+  usageSummary       String             @map("usage_summary")
+  usageLocation      String             @map("usage_location")
+  beneficiaryDetails String?            @map("beneficiary_details")
+  beneficiariesCount Int?               @map("beneficiaries_count")
+  usedAt             DateTime           @map("used_at")
+  status             ImpactReportStatus @default(DRAFT)
+  publishedAt        DateTime?          @map("published_at")
+  createdAt          DateTime           @default(now()) @map("created_at")
+  updatedAt          DateTime           @updatedAt @map("updated_at")
+
+  offer    DonationOffer   @relation(fields: [offerId], references: [id], onDelete: Cascade)
+  ngo      NgoProfile      @relation(fields: [ngoId], references: [id], onDelete: Cascade)
+  evidence ImpactEvidence[]
+
+  @@index([ngoId, status])
+  @@index([status, publishedAt])
+  @@map("donation_impact_reports")
+}
+
+model ImpactEvidence {
+  id               String             @id @default(uuid()) @db.Uuid
+  impactReportId   String             @map("impact_report_id") @db.Uuid
+  evidenceType     ImpactEvidenceType @map("evidence_type")
+  storageKey       String             @map("storage_key")
+  originalFileName String             @map("original_file_name")
+  mimeType         String             @map("mime_type")
+  fileSize         Int                @map("file_size")
+  uploadedAt       DateTime           @default(now()) @map("uploaded_at")
+
+  impactReport DonationImpactReport @relation(fields: [impactReportId], references: [id], onDelete: Cascade)
+
+  @@index([impactReportId])
+  @@map("impact_evidence")
+}
+
+model NgoDocument {
+  id               String                  @id @default(uuid()) @db.Uuid
+  ngoId            String                  @map("ngo_id") @db.Uuid
+  documentType     NgoDocumentType         @map("document_type")
+  storageKey       String                  @map("storage_key")
+  originalFileName String                  @map("original_file_name")
+  mimeType         String                  @map("mime_type")
+  fileSize         Int                     @map("file_size")
+  reviewStatus     NgoDocumentReviewStatus @default(PENDING) @map("review_status")
+  reviewRemarks    String?                 @map("review_remarks")
+  uploadedAt       DateTime                @default(now()) @map("uploaded_at")
+  reviewedAt       DateTime?               @map("reviewed_at")
+  reviewedById     String?                 @map("reviewed_by_id") @db.Uuid
+
+  ngo        NgoProfile @relation(fields: [ngoId], references: [id], onDelete: Cascade)
+  reviewedBy User?      @relation("NgoDocumentReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
+
+  @@index([ngoId])
+  @@index([reviewStatus])
+  @@map("ngo_documents")
+}
+
+model Notification {
+  id           String           @id @default(uuid()) @db.Uuid
+  userId       String           @map("user_id") @db.Uuid
+  type         NotificationType
+  title        String
+  message      String
+  relatedNgoId String?          @map("related_ngo_id") @db.Uuid
+  isRead       Boolean          @default(false) @map("is_read")
+  createdAt    DateTime         @default(now()) @map("created_at")
+  readAt       DateTime?        @map("read_at")
+
+  user       User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  relatedNgo NgoProfile? @relation(fields: [relatedNgoId], references: [id], onDelete: SetNull)
+
+  @@index([userId, isRead])
+  @@index([createdAt])
+  @@index([relatedNgoId])
+  @@map("notifications")
+}
+
+model AdminActionLog {
+  id         String          @id @default(uuid()) @db.Uuid
+  adminId    String          @map("admin_id") @db.Uuid
+  action     AdminActionType
+  targetType AdminTargetType @map("target_type")
+  targetId   String          @map("target_id") @db.Uuid
+  reason     String?
+  createdAt  DateTime        @default(now()) @map("created_at")
+
+  admin User @relation("AdminActionActor", fields: [adminId], references: [id], onDelete: Restrict)
+
+  @@index([adminId, createdAt])
+  @@index([targetType, targetId])
+  @@map("admin_action_logs")
+}
+
+model Session {
+  id        String    @id @default(uuid()) @db.Uuid
+  userId    String    @map("user_id") @db.Uuid
+  tokenHash String    @unique @map("token_hash")
+  expiresAt DateTime  @map("expires_at")
+  createdAt DateTime  @default(now()) @map("created_at")
+  revokedAt DateTime? @map("revoked_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("sessions")
+}

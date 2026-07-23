@@ -1,0 +1,66 @@
+.registration-choice {
+  width: min(100%, 900px);
+  text-align: center;
+}
+
+.registration-choice > p {
+  margin-top: 8px;
+  margin-bottom: 32px;
+}
+
+.role-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.role-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 28px;
+  background-color: #ffffff;
+  border: 1px solid #dbe5df;
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(23, 107, 77, 0.08);
+}
+
+.role-card h2 {
+  margin: 0;
+  color: #176b4d;
+}
+
+.role-card p {
+  flex-grow: 1;
+  margin-top: 12px;
+  margin-bottom: 24px;
+}
+
+.role-card button {
+  margin-top: auto;
+}
+
+.role-link {
+  display: inline-block;
+  margin-top: auto;
+  padding: 12px 20px;
+  border-radius: 8px;
+  color: #ffffff;
+  background-color: #176b4d;
+  text-decoration: none;
+}
+
+.role-link:hover {
+  background-color: #12543d;
+}
+
+.role-link:focus-visible {
+  outline: 3px solid #f2b84b;
+  outline-offset: 3px;
+}
+
+@media (max-width: 700px) {
+  .role-options {
+    grid-template-columns: 1fr;
+  }
+}

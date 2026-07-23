@@ -1,0 +1,72 @@
+.registration-card {
+  width: min(100%, 720px);
+  padding: 32px;
+  background-color: #ffffff;
+  border: 1px solid #dbe5df;
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(23, 107, 77, 0.1);
+}
+
+.registration-card h1 {
+  font-size: 32px;
+  text-align: center;
+}
+
+.registration-card > p {
+  margin-top: 8px;
+  margin-bottom: 28px;
+  text-align: center;
+}
+
+.registration-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.registration-field {
+  display: grid;
+  gap: 8px;
+  text-align: left;
+}
+
+.registration-field label {
+  color: #1f2937;
+  font-weight: 700;
+}
+
+.registration-field input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #9ca3af;
+  border-radius: 8px;
+  font: inherit;
+}
+
+.registration-field input:focus {
+  border-color: #176b4d;
+  outline: 3px solid #f2b84b;
+  outline-offset: 2px;
+}
+
+.form-error {
+  margin: 0;
+  color: #b42318;
+  font-size: 14px;
+}
+
+.registration-form button {
+  grid-column: 1 / -1;
+  width: 100%;
+  margin-top: 4px;
+}
+
+@media (max-width: 700px) {
+  .registration-card {
+    padding: 24px;
+  }
+
+  .registration-form {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,60 @@
+main:not([class]) {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 24px;
+  text-align: center;
+}
+
+h1 {
+  margin: 0;
+  color: #176b4d;
+  font-size: 48px;
+}
+
+p {
+  margin: 0;
+  color: #4b5563;
+  font-size: 18px;
+}
+
+button {
+  margin-top: 8px;
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 8px;
+  color: #ffffff;
+  background-color: #176b4d;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #12543d;
+}
+
+button:focus-visible {
+  outline: 3px solid #f2b84b;
+  outline-offset: 3px;
+}
+
+.primary-link {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 12px 20px;
+  border-radius: 8px;
+  color: #ffffff;
+  background-color: #176b4d;
+  text-decoration: none;
+}
+
+.primary-link:hover {
+  background-color: #12543d;
+}
+
+.primary-link:focus-visible {
+  outline: 3px solid #f2b84b;
+  outline-offset: 3px;
+}

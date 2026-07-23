@@ -1,0 +1,27 @@
+.ngo-register-main { align-items: stretch; padding: 34px; background: #f5f1e8; text-align: left; }
+.ngo-register-layout { width:min(1180px,100%); min-height:680px; margin:auto; display:grid; grid-template-columns:.92fr 1.08fr; overflow:hidden; border:1px solid #d8d2c5; border-radius:28px; background:#fff; box-shadow:0 30px 80px rgba(25,58,47,.14); }
+.ngo-register-story { display:flex; flex-direction:column; justify-content:space-between; gap:42px; padding:44px; color:#fff; background:radial-gradient(circle at 85% 15%,rgba(218,177,79,.26),transparent 28%),linear-gradient(145deg,#0e4d38,#173d31); }
+.ngo-register-brand { color:#f3d487; font-family:Georgia,serif; font-size:24px; font-weight:800; letter-spacing:.02em; }
+.ngo-register-eyebrow { color:#dcb34f; font-size:12px; font-weight:900; letter-spacing:.13em; text-transform:uppercase; }
+.ngo-register-story h1 { max-width:520px; margin:12px 0 18px; color:#fff; font-family:Georgia,serif; font-size:clamp(38px,5vw,64px); line-height:1.02; }
+.ngo-register-story > div > p:last-child { max-width:520px; color:rgba(255,255,255,.76); font-size:17px; line-height:1.7; }
+.ngo-register-steps { display:grid; gap:18px; margin:0; padding:0; list-style:none; }
+.ngo-register-steps li { display:flex; gap:14px; align-items:center; }
+.ngo-register-steps li > span { display:grid; place-items:center; width:38px; height:38px; flex:0 0 auto; border:1px solid rgba(255,255,255,.25); border-radius:50%; color:#f3d487; font-size:12px; font-weight:900; }
+.ngo-register-steps div { display:grid; gap:3px; }.ngo-register-steps small{color:rgba(255,255,255,.65)}
+.ngo-register-trust { padding-top:18px; border-top:1px solid rgba(255,255,255,.17); color:rgba(255,255,255,.68); font-size:13px; line-height:1.6; }
+.ngo-register-form-panel { align-self:center; padding:54px clamp(30px,6vw,78px); }
+.ngo-register-heading h2 { margin:7px 0 10px; color:#173d31; font-family:Georgia,serif; font-size:38px; }.ngo-register-heading>p:last-child{color:#657168;line-height:1.6}
+.ngo-register-form { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; margin-top:28px; }
+.ngo-register-field { display:grid; gap:8px; }.ngo-register-field--full{grid-column:1/-1}
+.ngo-register-field label { color:#263e35; font-size:14px; font-weight:800; }
+.ngo-register-field input { width:100%; padding:13px 14px; border:1px solid #aeb8b1; border-radius:10px; background:#fbfcfa; font:inherit; }
+.ngo-register-field input:focus { border-color:#176b4d; outline:3px solid rgba(220,179,79,.28); }
+.ngo-register-field small { color:#7a827d; }.ngo-register-field small.is-valid{color:#176b4d;font-weight:700}
+.ngo-register-form>button { grid-column:1/-1; width:100%; margin-top:5px; padding:14px; border-radius:10px; }
+.ngo-register-error,.ngo-register-success { margin-top:18px; padding:13px 15px; border-radius:10px; }
+.ngo-register-error,.ngo-register-inline-error{color:#a12c22;background:#fff1ef}.ngo-register-inline-error{padding:8px;border-radius:7px;font-size:13px}
+.ngo-register-success { display:flex; align-items:center; justify-content:space-between; gap:14px; color:#176b4d; background:#eaf6ee; }.ngo-register-success a{font-weight:800}
+.ngo-register-login { margin-top:20px; color:#657168; text-align:center; }.ngo-register-login a{color:#176b4d;font-weight:800}
+@media(max-width:900px){.ngo-register-main{padding:20px}.ngo-register-layout{grid-template-columns:1fr}.ngo-register-story{padding:34px}.ngo-register-story h1{font-size:42px}.ngo-register-form-panel{padding:38px 28px}}
+@media(max-width:560px){.ngo-register-main{padding:12px}.ngo-register-layout{border-radius:18px}.ngo-register-story{padding:27px}.ngo-register-form{grid-template-columns:1fr}.ngo-register-field--full,.ngo-register-form>button{grid-column:auto}.ngo-register-success{align-items:flex-start;flex-direction:column}}

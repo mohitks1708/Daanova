@@ -1,0 +1,34 @@
+.notifications-main { display: block; min-height: 100vh; padding: 55px 28px 90px; background: #f4f1e9; text-align: left; }
+.notifications-shell { width: min(100%, 1000px); display: grid; gap: 24px; margin: auto; }
+.notifications-heading, .notification-card-heading, .notification-toolbar { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; }
+.notifications-heading { padding-bottom: 33px; border-bottom: 1px solid #d6d3cb; }
+.notifications-heading h1 { margin: 9px 0 10px; color: #153f31; font-family: Georgia, serif; font-size: clamp(41px, 5vw, 61px); font-weight: 500; letter-spacing: -.04em; }
+.notifications-heading > div > p:last-child { color: #68716d; font-size: 14px; }
+.notifications-eyebrow { color: #b77e25 !important; font-size: 10px !important; font-weight: 900; letter-spacing: .15em; text-transform: uppercase; }
+.unread-summary, .unread-badge, .read-badge { flex-shrink: 0; padding: 7px 11px; border-radius: 999px; font-size: 10px; font-weight: 900; text-transform: uppercase; }
+.unread-summary, .unread-badge { background: #fae9c5; color: #765613; }
+.read-badge { background: #e8ebe8; color: #5c6661; }
+.notification-toolbar { align-items: end; padding: 18px; border: 1px solid #ddd9d0; background: #fffdf8; }
+.notification-toolbar > div { display: grid; gap: 7px; }
+.notification-toolbar label { color: #5e6964; font-size: 10px; font-weight: 900; text-transform: uppercase; }
+.notification-toolbar select { min-width: 210px; height: 44px; padding: 0 12px; border: 1px solid #cbd3ce; border-radius: 5px; background: #fff; font: inherit; }
+.notification-toolbar button { min-height: 44px; margin: 0; border-radius: 5px; font-weight: 800; }
+.notification-list { display: grid; gap: 13px; }
+.notification-card { display: grid; grid-template-columns: 43px minmax(0, 1fr); gap: 16px; padding: 22px; border: 1px solid #ddd9d0; background: #fffdf8; }
+.notification-card--unread { border-left: 4px solid #d3a24d; background: #fffaf0; }
+.notification-type-icon { display: grid; width: 42px; height: 42px; place-items: center; border-radius: 50%; background: #e4eee8; color: #176044; font-family: Georgia, serif; font-size: 18px; }
+.notification-card--unread .notification-type-icon { background: #f6e4bd; color: #7b5a16; }
+.notification-card-content { min-width: 0; }
+.notification-card h2, .notification-empty-state h2 { margin: 0 0 5px; color: #173f32; font-family: Georgia, serif; font-size: 22px; font-weight: 500; }
+.notification-card time { color: #7c847f; font-size: 10px; }
+.notification-card-content > p { margin-top: 13px; color: #5f6a65; font-size: 13px; line-height: 1.65; }
+.notification-context { display: inline-block; margin-top: 13px; color: #176044; font-size: 11px; font-weight: 900; }
+.notification-card button { min-height: 41px; margin-top: 14px; padding: 8px 13px; border: 1px solid #176044; background: transparent; color: #176044; font-size: 11px; }
+.notification-empty-state { display: grid; min-height: 310px; place-content: center; justify-items: center; padding: 25px; border: 1px solid #ddd9d0; background: #fffdf8; text-align: center; }
+.notification-empty-state p { max-width: 440px; margin-top: 8px; color: #6d7671; font-size: 13px; }
+.notification-message { padding: 13px; font-size: 13px; }
+.notification-message--error { background: #f9e3df; color: #9e3f35; }
+.notification-pagination { display: flex; align-items: center; justify-content: center; gap: 16px; }
+.notification-pagination button { min-height: 44px; margin: 0; }
+.notification-toolbar button:disabled, .notification-card button:disabled, .notification-pagination button:disabled { cursor: not-allowed; opacity: .55; }
+@media (max-width: 650px) { .notifications-main { padding: 38px 18px 70px; } .notifications-heading, .notification-card-heading, .notification-toolbar { align-items: stretch; flex-direction: column; } .notification-toolbar select, .notification-toolbar button { width: 100%; } .notification-card { grid-template-columns: 36px 1fr; padding: 19px 15px; } .notification-type-icon { width: 35px; height: 35px; } }

@@ -1,0 +1,31 @@
+.donor-register-main { display: grid; grid-template-columns: minmax(360px, .85fr) minmax(520px, 1.15fr); min-height: calc(100vh - 70px); padding: 0; background: #f7f3eb; text-align: left; }
+.donor-register-trust { display: flex; min-height: 100%; justify-content: space-between; flex-direction: column; padding: 50px clamp(35px, 5vw, 75px); background: #0d4f3a; color: #fff; }
+.donor-register-brand { color: #fffdf8; font-family: Georgia, serif; font-size: 28px; font-weight: 800; text-decoration: none; }
+.donor-register-kicker { color: #d39f46 !important; font-size: 10px !important; font-weight: 900; letter-spacing: .15em; text-transform: uppercase; }
+.donor-register-trust h1 { margin: 18px 0 0; color: #fff; font-family: Georgia, serif; font-size: clamp(40px, 4vw, 59px); font-weight: 500; line-height: 1.05; letter-spacing: -.04em; }
+.donor-register-trust h1 em { color: #edbd61; }
+.donor-register-trust > div > p:last-child { max-width: 550px; margin-top: 23px; color: #d1e0d9; font-size: 15px; line-height: 1.7; }
+.donor-register-trust ul { display: grid; gap: 18px; margin: 40px 0; padding: 0; list-style: none; }
+.donor-register-trust li { display: grid; grid-template-columns: 31px 1fr; gap: 12px; }
+.donor-register-trust li > span { display: grid; width: 29px; height: 29px; place-items: center; border-radius: 50%; background: rgba(237,189,97,.17); color: #edbd61; }
+.donor-register-trust li strong { font-size: 13px; }
+.donor-register-trust li p { margin-top: 3px; color: #b9cec5; font-size: 11px; line-height: 1.5; }
+.donor-register-trust > small { padding-top: 20px; border-top: 1px solid rgba(255,255,255,.15); color: #a9c0b6; font-size: 10px; }
+.donor-registration-card { width: min(100% - 40px, 760px); align-self: center; justify-self: center; margin: 55px 20px; padding: 38px; border: 1px solid #ddd9d0; border-radius: 0; background: #fffdf8; box-shadow: 0 20px 55px rgba(30,51,42,.08); }
+.donor-registration-heading { margin-bottom: 28px; }
+.donor-registration-heading h2 { margin: 11px 0 7px; color: #153f31; font-family: Georgia, serif; font-size: 36px; font-weight: 500; }
+.donor-registration-heading > p:last-child { color: #727a76; font-size: 13px; }
+.donor-registration-card > h1, .donor-registration-card > p:first-of-type { display: none; }
+.donor-registration-card .registration-form { gap: 18px; }
+.donor-registration-card .registration-field label { color: #4b5a53; font-size: 11px; font-weight: 900; text-transform: uppercase; }
+.donor-registration-card .registration-field input { min-height: 46px; border-color: #ccd3cf; border-radius: 5px; background: #fff; }
+.donor-registration-card .registration-form > button { min-height: 48px; border-radius: 5px; font-weight: 900; }
+.donor-password-help { color: #7b837f; font-size: 10px; line-height: 1.45; }
+.donor-show-password { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; color: #58655f; font-size: 12px; }
+.donor-show-password input { width: 17px; height: 17px; accent-color: #176448; }
+.donor-register-success { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin-bottom: 20px; padding: 14px; background: #e4f1e9; color: #176044; font-size: 12px; }
+.donor-register-success a { color: inherit; font-weight: 900; }
+.donor-register-login { margin-top: 22px; color: #6b746f; font-size: 12px; text-align: center; }
+.donor-register-login a { color: #176448; font-weight: 900; }
+@media (max-width: 900px) { .donor-register-main { grid-template-columns: 1fr; } .donor-register-trust { min-height: auto; gap: 45px; } .donor-register-trust ul { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 650px) { .donor-register-trust { padding: 45px 20px; } .donor-register-trust ul { grid-template-columns: 1fr; } .donor-registration-card { width: calc(100% - 36px); margin: 35px 18px; padding: 25px 18px; } .donor-registration-card .registration-form { grid-template-columns: 1fr; } .donor-show-password, .donor-registration-card .registration-form > button { grid-column: auto; } .donor-register-success { align-items: flex-start; flex-direction: column; } }
