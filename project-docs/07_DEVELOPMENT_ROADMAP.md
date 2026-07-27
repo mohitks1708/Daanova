@@ -1,136 +1,114 @@
 # Development Roadmap
 
-Work in small, approved checkpoints. Features created without testing still
-require a verification pass before deployment.
+Last updated: 23 July 2026
 
-## Phase 0 — Planning and Environment
+## Completed Product Work
 
-- Finalize idea and scope — complete
-- Select stack — complete
-- Plan pages — complete
-- Plan database — complete
-- Plan API — complete
-- Plan frontend components — complete
-- Configure Node.js 24 LTS — complete
-- Create project documentation — complete
+### Planning and foundations
 
-## Phase 1 — Frontend Foundations
+- Product idea, first-version scope, pages, database, API, and component plan
+- React/Vite frontend and Express backend
+- PostgreSQL/Prisma database and migration history
+- Shared responsive design system and role-aware navigation
 
-- Vite + React setup — complete
-- Global CSS reset — complete
-- Header and responsive navigation — complete
-- React Router — complete
-- Basic public routes — complete
-- Login form structure and styling — complete
-- Registration-choice page — complete
-- Donor registration form — complete and connected to backend
-- NGO registration form — complete and connected to backend
-- Basic form validation — complete for current forms
-- Not-found page — complete
-- Home and not-found navigation links — complete
+### Authentication and permissions
 
-Phase 1 frontend foundations are complete.
+- Donor, NGO, and Admin accounts
+- bcrypt password hashing
+- Opaque database-backed cookie sessions
+- Login, current-user restoration, logout, and session revocation
+- Backend authentication, role, ownership, and account-status checks
+- Protected frontend routes and role redirects
+- Authentication and API rate limiting
 
-## Phase 2 — Backend Foundation
+### NGO verification
 
-- Create `server` folder — complete
-- Initialize Node package — complete
-- Install Express and essential dependencies — complete
-- Add environment configuration — complete
-- Create health-check endpoints — complete
-- Add centralized error middleware — complete
-- Add Zod validation pattern — complete
-- Add backend ESLint — complete
-- Add automated tests — pending
+- Organization profile and verification documents
+- Private document upload and review
+- Admin approval, rejection, suspension, remarks, notifications, and audit logs
 
-## Phase 3 — PostgreSQL and Prisma
+### Donation workflow
 
-- Configure local PostgreSQL — complete
-- Install Prisma — complete
-- Create User, DonorProfile, NgoProfile, and Session models — complete
-- Run and verify migrations — complete
-- Generate Prisma Client — complete
-- Add database health check — complete
-- Add seed data — pending
-- Add remaining domain models — completed as their phases begin
+- NGO requirements with category rules
+- Public browsing, searching, filtering, sorting, pagination, and details
+- Donor item offers
+- NGO accept/reject workflow
+- Dispatch, receipt confirmation, completion, and history
+- Impact reports, evidence, and Donor notifications
 
-## Phase 4 — Authentication
+### Role-specific experiences
 
-- Donor registration endpoint — complete and tested
-- NGO account registration endpoint — complete and tested
-- Password hashing with bcrypt — complete
-- Secure opaque-token session creation — complete and tested
-- Login/logout/current-user endpoints — complete and tested
-- Auth middleware — complete and tested
-- Frontend registration and login API connection — complete and tested
-- Frontend current-user restoration and logout state — complete and tested
-- Rate limiting — complete for authentication
-- Backend role middleware — complete
-- Frontend protected routes — complete
-- Automated authentication tests — pending
-- Dedicated AuthContext — optional refactor when authentication state grows
+- Public marketing and discovery pages
+- Donor dashboard, donations, impact, and notifications
+- NGO onboarding, dashboard, requirements, offers, and impact builder
+- Admin dashboard, verification, user management, and requirement oversight
 
-## Phase 5 — NGO Verification
+### Quality and security
 
-- NGO organization profile — complete
-- Document upload — complete
-- Admin review queue — complete
-- Private document review — complete
-- Document approval/rejection — complete
-- NGO approval/rejection — complete
-- Notifications and audit logs — complete
+- 61 backend tests across 8 files
+- 13 frontend tests across 5 files
+- Frontend and backend ESLint
+- Production build verification
+- Security hardening and upload validation
+- Responsive and visual review
 
-## Phase 6 — Requirements
+### Deployment
 
-- Requirement schema and API — complete
-- Category-specific validation — complete
-- NGO requirement management — complete
-- Public browsing — complete
-- Search, filters, sorting, and pagination — complete
-- Requirement details — complete
+- Production multi-stage Dockerfile
+- Docker Compose application/database/proxy stack
+- GitHub Actions image build and GHCR publication
+- AWS EC2 production host
+- Private S3 object storage through an IAM instance role
+- Name.com DNS and Caddy-managed HTTPS
+- Live production site at `https://daanova.live`
+- Admin account and production health verification
 
-## Phase 7 — Donation Workflow
+## Current Operations Work
 
-- Donor offer form — complete
-- Donor offer history — complete
-- NGO offer review — complete
-- Accept/reject workflow — complete
-- Donation status updates — complete
+- Activate the prepared daily PostgreSQL-to-S3 backup timer on EC2.
+- Add the backup-prefix permissions to the EC2 IAM policy.
+- Add a 14-day S3 lifecycle rule for database backups.
+- Perform and document one restore rehearsal.
+- Add uptime monitoring and alerting.
 
-## Phase 8 — Impact and Notifications
+## Recommended Portfolio Finish
 
-- Impact-report form — complete
-- Evidence upload — complete
-- Utilization reporting — complete
-- Donor notification — complete
-- Impact viewer — complete
-- Notification list and read state — complete
+- Add full browser end-to-end tests with Playwright.
+- Add accessibility automation plus a keyboard/screen-reader pass.
+- Capture final screenshots and a short demonstration video.
+- Add API documentation or an exported API collection.
+- Add résumé bullet points using measured, truthful results.
+- Create demo accounts or safe seed data if public evaluation needs them.
 
-## Phase 9 — Dashboards and Administration
+## Recommended DevOps Improvements
 
-- Donor donation page — complete
-- NGO requirement and offer pages — complete
-- Admin dashboard — complete
-- NGO verification frontend — complete
-- User management — complete
-- Requirement oversight — complete
-- Statistics and recent audit activity — complete
-- Dedicated Donor and NGO dashboard improvements — pending
-- Complaints and reports — pending if retained in first release
+- Add lint and automated tests to GitHub Actions before image publication.
+- Pin production deployment to an immutable SHA image instead of only `latest`.
+- Add automatic deployment through GitHub OIDC and AWS Systems Manager.
+- Add deployment health checks and rollback to the previous image.
+- Add image vulnerability scanning and dependency update automation.
 
-## Phase 10 — Quality and Delivery
+## Future Product Features
 
-- Automated frontend component tests — complete (12 passing)
-- Automated API integration tests — complete (46 passing)
-- API-level donation-to-impact end-to-end flow — complete
-- Browser-level end-to-end tests — pending
-- Application security review and hardening — complete
-- Production hosting security verification — pending deployment
-- Accessibility review
-- Responsive QA
-- API documentation
-- Deployment
-- Demo accounts
-- Screenshots and demo video
-- Final README
-- Resume bullet points and interview preparation
+These are intentionally outside the first release:
+
+- Online payments and receipts
+- Email/SMS notifications
+- Chat and pickup logistics
+- Maps and location-based discovery
+- Ratings and NGO trust score
+- Complaints and public reporting workflow
+- Volunteer registration
+- Multiple languages and mobile application
+- Analytics, recommendations, and fraud detection
+
+## Scaling Path
+
+If usage grows:
+
+1. Move PostgreSQL from EC2 Docker to managed PostgreSQL/RDS.
+2. Restore the latest verified backup and switch `DATABASE_URL`.
+3. Use managed Redis for shared rate limits and caching.
+4. Run multiple stateless application replicas behind a load balancer.
+5. Move logs and metrics to a centralized monitoring platform.
+6. Use a CDN for public static assets.

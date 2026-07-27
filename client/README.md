@@ -1,16 +1,46 @@
-# React + Vite
+# Daanova Web Client
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This folder contains the React single-page application for Daanova.
 
-Currently, two official plugins are available:
+## Technology
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- React 19
+- React Router 8
+- Vite 8
+- Fetch API
+- Vitest and React Testing Library
+- ESLint
 
-## React Compiler
+## Responsibilities
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Public NGO and requirement discovery
+- Donor, NGO, and Admin registration/login experiences
+- Role-protected dashboards and workflows
+- Form state and client-side validation feedback
+- Loading, empty, success, and error states
+- Responsive and accessible presentation
 
-## Expanding the ESLint configuration
+The client does not connect directly to PostgreSQL or S3. It calls the Express
+API. The backend remains responsible for authentication and permissions.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Local Commands
+
+```bash
+cd "/Users/mohitsingh/Documents/project 1/Daanova/client"
+npm install
+npm run dev
+```
+
+Open `http://localhost:5173`.
+
+Quality commands:
+
+```bash
+npm run lint
+npm test
+npm run build
+npm run preview
+```
+
+During local development, API requests target `http://localhost:5001`. The
+production build uses the same origin as the backend.

@@ -2,194 +2,174 @@
 
 > Giving with trust. Creating impact.
 
-Daanova is a full-stack NGO-donor connect platform that helps verified NGOs share their current item requirements and enables donors to contribute useful items with transparency. The platform tracks a donation from the initial offer through delivery, receipt confirmation, and a final impact report explaining where and how the donated items were used.
+[Live application](https://daanova.live) ·
+[Documentation](./project-docs/00_START_HERE.md) ·
+[Deployment runbook](./DEPLOYMENT.md) ·
+[Interview guide](./project-docs/12_INTERVIEW_GUIDE.md)
 
-## Problem Statement
+Daanova is a full-stack NGO–Donor Connect platform. Verified NGOs publish
+specific item requirements, donors offer useful items, and both parties track
+the donation through delivery, receipt confirmation, and a final impact report
+showing where the donated items were used.
 
-People often want to donate but may not know which NGOs are genuine, what those NGOs currently need, or how donated items are eventually used. At the same time, smaller NGOs may struggle to reach suitable donors and demonstrate their work online.
+## Why Daanova?
 
-Daanova addresses these problems by providing one platform where:
+Donors may not know which organizations are genuine, what they need now, or
+whether a contribution created real impact. Smaller NGOs may lack visibility
+and a reliable way to communicate current requirements.
 
-- Admins verify NGOs before they can publish requirements.
-- Approved NGOs post clear, category-specific item requirements.
-- Donors discover requirements and offer suitable items.
-- Both sides track every important donation status.
-- NGOs publish impact reports after using or distributing donated items.
-- Donors receive notifications and see the result of their contribution.
+Daanova addresses this through:
 
-## User Roles
+- Admin verification before an NGO can publish requirements
+- Category-specific requests for clothes, medicine, food, books, stationery,
+  and other useful items
+- A controlled donation-offer lifecycle
+- NGO receipt confirmation
+- Impact reports with private evidence
+- Donor notifications and donation history
+- Admin audit logs for sensitive decisions
 
-### Donor
-
-A donor can:
-
-- Register and log in.
-- Browse verified NGOs and their requirements.
-- Search and filter requirements by category and location.
-- Offer clothes, medicines, food, educational material, and other approved items.
-- Provide category-specific information about offered items.
-- Track donation progress.
-- Add dispatch or delivery details.
-- Receive notifications.
-- View NGO receipt confirmations and impact reports.
-
-### NGO
-
-An NGO can:
-
-- Register and create an organization profile.
-- Upload verification documents.
-- Submit its profile for admin verification.
-- Post item requirements after approval.
-- Accept or reject donation offers.
-- Confirm receipt of donated items.
-- Explain where and how donated items were used.
-- Upload photos, bills, receipts, or reports as impact evidence.
-
-### Admin
-
-An admin can:
-
-- Review NGO profiles and verification documents.
-- Approve, reject, or suspend NGOs.
-- Manage users and suspicious accounts.
-- Monitor requirements and donation activity.
-- Record reasons for important administrative actions.
-- View basic platform statistics.
-
-## First-Version Scope
-
-The first working version will focus on item donations. It will include:
-
-1. Donor and NGO registration and login.
-2. Protected Donor, NGO, and Admin areas.
-3. NGO profile creation and document upload.
-4. Admin verification of NGO applications.
-5. Category-specific NGO requirements.
-6. Public NGO and requirement browsing.
-7. Category-specific donation offers.
-8. NGO acceptance or rejection of offers.
-9. Donor dispatch information.
-10. NGO receipt confirmation.
-11. NGO impact reports with supporting evidence.
-12. Donor donation history and in-app notifications.
-
-Online payments, chat, maps, email, SMS, AI recommendations, and the Daanova Trust Score are planned for later phases.
-
-## Donation Workflow
+## Complete Workflow
 
 ```text
 NGO registers
-    -> Admin verifies the NGO
-    -> NGO posts an item requirement
-    -> Donor submits a donation offer
-    -> NGO accepts or rejects the offer
-    -> Donor dispatches or delivers the items
-    -> NGO confirms receipt
-    -> NGO submits an impact report
-    -> Donor receives a notification and views the impact
+→ creates an organization profile
+→ uploads private verification documents
+→ Admin reviews and approves the NGO
+→ NGO publishes an item requirement
+→ Donor submits an offer
+→ NGO accepts the offer
+→ Donor dispatches the items
+→ NGO confirms receipt
+→ NGO publishes an impact report
+→ Donor receives a notification and sees the result
 ```
 
-The main donation statuses are:
+Main status path:
 
 ```text
-REQUESTED -> ACCEPTED -> IN_PROGRESS -> RECEIVED -> COMPLETED
+REQUESTED → ACCEPTED → IN_PROGRESS → RECEIVED → COMPLETED
 ```
 
-An offer may instead become `REJECTED` or `CANCELLED` when permitted by the workflow.
+Valid alternative states include `REJECTED` and `CANCELLED`.
 
-## Donation Categories
+## User Experiences
 
-The first version will support separate forms for:
+### Public
 
-- Clothes
-- Medicines
-- Food
-- Books and educational material
-- Stationery
-- Other approved items
+- Modern home page
+- Browse and filter verified NGOs
+- Browse, search, filter, sort, and paginate active requirements
+- View requirement and NGO details
 
-Medicine and perishable-food donations will require additional validation and safety checks.
+### Donor
+
+- Registration, login, and protected dashboard
+- Category-specific item offers
+- Donation history and status tracking
+- Dispatch information
+- Notifications and final impact reports
+
+### NGO
+
+- Registration and onboarding
+- Organization profile and document upload
+- Verification status and Admin remarks
+- Requirement management
+- Offer acceptance/rejection and receipt confirmation
+- Impact report and evidence publishing
+
+### Admin
+
+- Actionable platform dashboard
+- NGO verification queue and private document review
+- Approval, rejection, and suspension with required remarks
+- User search, suspension, and reactivation
+- Requirement moderation
+- Notifications and audit history
 
 ## Technology Stack
 
-### Frontend
+| Layer | Technology | Purpose |
+|---|---|---|
+| Frontend | React 19, React Router 8, Vite 8 | Components, routing, and production UI |
+| Backend | Node.js 24, Express 5 | REST API, middleware, and business rules |
+| Validation | Zod | Safe request parsing and useful validation errors |
+| Authentication | bcrypt, opaque cookie sessions | Password hashing and revocable login sessions |
+| Database | PostgreSQL 17, Prisma 7 | Relational data, queries, constraints, and migrations |
+| Files | Multer, AWS SDK, private S3 | Controlled private uploads and evidence storage |
+| Security | Helmet, CORS/origin checks, rate limits | Browser and API hardening |
+| Testing | Vitest, Supertest, Testing Library | API and UI regression coverage |
+| Deployment | Docker, Compose, Caddy, EC2, GHCR | Reproducible production hosting and HTTPS |
+| CI | GitHub Actions | Build and publish production images |
 
-- HTML, CSS, and JavaScript fundamentals
-- React
-- Vite
-- React Router
-- Browser Fetch API
+## Production Architecture
 
-### Backend
+```text
+Browser
+  → Name.com DNS
+  → Caddy on AWS EC2 (HTTPS)
+  → Daanova Docker container
+       ├─ React production application
+       └─ Express API
+  → PostgreSQL Docker container
 
-- Node.js
-- Express
-- Zod
-- bcrypt
-- Secure HTTP-only cookie authentication
-- Multer for file uploads
+Express → private Amazon S3 bucket through an EC2 IAM role
+```
 
-### Database
+The current single-EC2 design is intentionally budget-conscious for a college
+portfolio project. The documented scaling path moves PostgreSQL to a managed
+service and adds shared rate limiting, multiple application replicas, and
+centralized monitoring.
 
-- PostgreSQL
-- Prisma ORM
-- SQL fundamentals
+## Security Highlights
 
-### Testing and Quality
+- bcrypt password hashing
+- Random opaque session tokens; only token hashes are stored
+- HttpOnly, Secure, SameSite=Lax production cookies
+- Database-backed logout and expiration
+- Authentication, role, ownership, and account-status authorization
+- Zod validation and centralized safe errors
+- CORS allowlist plus unsafe cross-origin request rejection
+- General, authentication, and upload rate limits
+- Private S3 storage through an IAM role—no AWS access keys on the server
+- File type, size, and magic-byte validation
+- Helmet headers, JSON size limit, and disabled Express fingerprint
+- Admin reasons, notifications, and audit logs
+- Non-root production container and health checks
 
-- Vitest
-- React Testing Library
-- Supertest
-- ESLint
-- Git
+See [Security and Production](./project-docs/10_SECURITY_AND_PRODUCTION.md) for
+implemented controls and remaining operational risks.
 
-## Development Phases
+## Automated Verification
 
-1. Learn the required web-development foundations.
-2. Create the project structure and documentation.
-3. Build the React foundation and shared design system.
-4. Build public pages and authentication screens.
-5. Build the Express API foundation.
-6. Design and connect the PostgreSQL database.
-7. Implement authentication and role-based authorization.
-8. Implement NGO verification.
-9. Implement requirements and category-specific donations.
-10. Implement status tracking, receipt confirmation, and impact reports.
-11. Implement notifications and dashboards.
-12. Add automated tests, security improvements, and accessibility.
-13. Prepare deployment, documentation, and a project demonstration.
-
-## Current Status
-
-- Project idea: Approved
-- Technology stack: Approved
-- Page plan: Approved
-- Database plan: Approved
-- Backend API plan: Approved
-- Frontend component plan: Approved
-- Development environment: Node.js 24 LTS, npm, and Git ready
-- Public, Donor, NGO, and Admin applications: Complete
-- Authentication and role permissions: Complete
-- NGO verification and private documents: Complete
-- Donation requirements and offer lifecycle: Complete
-- Impact reporting and Donor notifications: Complete
-- Automated verification: 74 tests passing
-- Production container and deployment guide: Complete
-- External hosting account setup: Pending
+- Backend: **61 tests across 8 files**
+- Frontend: **13 tests across 5 files**
+- Total: **74 tests**
+- Frontend ESLint: passing
+- Backend ESLint: passing
+- Vite production build: passing
 
 ## Run Locally
+
+Requirements:
+
+- Node.js 24 LTS
+- npm
+- PostgreSQL 17
 
 Backend:
 
 ```bash
 cd server
+cp .env.example .env
 npm install
 npm run db:generate
+npx prisma migrate dev
 npm run dev
 ```
 
-Frontend:
+Frontend in a second terminal:
 
 ```bash
 cd client
@@ -197,25 +177,52 @@ npm install
 npm run dev
 ```
 
-The frontend runs at `http://localhost:5173` and the API runs at
-`http://localhost:5001`.
+Open `http://localhost:5173`. The API runs at `http://localhost:5001`.
 
-## Deploy
+Useful checks:
 
-Daanova includes a production Docker image that serves the React application
-and Express API from one origin. Production requires managed PostgreSQL and a
-private S3-compatible bucket.
+```bash
+(cd server && npm run lint && npm test)
+(cd client && npm run lint && npm test && npm run build)
+```
 
-See [DEPLOYMENT.md](./DEPLOYMENT.md) for environment variables, migrations,
-Admin creation, health checks, backups, and launch verification.
+## Repository Structure
 
-## Learning Approach
+```text
+Daanova/
+├── client/                       React application
+├── server/                       Express API and Prisma database layer
+├── project-docs/                 Planning, handoff, and interview guides
+├── ops/                          Database backup service and timer
+├── .github/workflows/            GitHub Actions
+├── Dockerfile                    Multi-stage application image
+├── docker-compose.production.yml Production service definitions
+├── Caddyfile                     Domain, HTTPS, and reverse proxy
+└── DEPLOYMENT.md                 Step-by-step production runbook
+```
 
-This project is being developed from the beginning with beginner-friendly explanations. Each implementation step will explain:
+## Current Delivery Status
 
-- What is being built.
-- Which technology is being used.
-- Why the technology is needed.
-- Which files change.
-- What the important code means.
-- How to run and verify the result.
+The first-version product is built, tested, secured, and live. GitHub Actions
+builds and publishes Docker images to GitHub Container Registry. Production
+deployment is currently a controlled manual pull and restart on EC2.
+
+Remaining operations work:
+
+- Activate and verify the prepared daily database-backup timer
+- Add 14-day backup retention in S3
+- Rehearse one restore
+- Add uptime monitoring
+- Extend CI with lint/tests and add automated CD with rollback
+
+## Documentation
+
+- [Project handoff](./project-docs/00_START_HERE.md)
+- [Architecture and stack](./project-docs/03_ARCHITECTURE_AND_STACK.md)
+- [Database plan](./project-docs/04_DATABASE_PLAN.md)
+- [API plan](./project-docs/05_API_PLAN.md)
+- [Frontend plan](./project-docs/06_FRONTEND_PLAN.md)
+- [Current progress](./project-docs/08_CURRENT_PROGRESS.md)
+- [Security review](./project-docs/10_SECURITY_AND_PRODUCTION.md)
+- [DevOps and CI/CD](./project-docs/11_DEVOPS_AND_CICD.md)
+- [Interview guide](./project-docs/12_INTERVIEW_GUIDE.md)

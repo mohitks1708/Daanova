@@ -4,88 +4,144 @@ Last updated: 23 July 2026
 
 ## Implemented Application Controls
 
-- Helmet security headers
-- Express `X-Powered-By` fingerprint disabled
-- Validated startup environment configuration
-- Environment-controlled CORS origin allowlist
-- Origin rejection for unsafe cross-origin requests
-- HttpOnly, SameSite=Lax session cookie with Secure enabled in production
-- Random opaque session tokens with only SHA-256 hashes stored in PostgreSQL
-- Seven-day session expiration and database-backed logout revocation
-- bcrypt password hashing with 12 salt rounds
-- Login, general API, and upload-specific rate limits
-- Explicit 100 KB JSON request-body limit
-- Zod validation and centralized safe JSON errors
-- Authentication, role, and ownership authorization
-- PDF, JPEG, and PNG MIME allowlists plus magic-byte signature validation
-- Five MB file limits and one-file-per-request limits
-- Random server-generated storage names outside the public web root
-- Durable S3-compatible private storage required automatically in production
-- No-store headers on private API responses
-- Configurable trusted reverse-proxy hop count
-- Graceful SIGINT/SIGTERM shutdown with Prisma disconnection
-- Single-origin React and Express production serving
-- Non-root Docker runtime with migrations and container health checks
-- Automated security, authorization, upload, and workflow tests
+### Authentication
 
-## Required Production Environment
+- bcrypt password hashes with 12 salt rounds
+- Cryptographically random opaque session tokens
+- Only SHA-256 token hashes stored in PostgreSQL
+- Seven-day expiry and database-backed logout revocation
+- HttpOnly and SameSite=Lax cookies
+- Secure cookies automatically enabled in production
 
-```text
-NODE_ENV=production
-PORT=<platform-provided-port>
-DATABASE_URL=<production-postgresql-url>
-CLIENT_ORIGINS=https://<frontend-domain>
-TRUST_PROXY_HOPS=<proxy-hop-count>
-PRIVATE_STORAGE_DRIVER=s3
-S3_BUCKET=<private-bucket-name>
-S3_REGION=<bucket-region>
-S3_ENDPOINT=<optional-s3-compatible-endpoint>
-S3_FORCE_PATH_STYLE=false
-```
+### Authorization
 
-`CLIENT_ORIGINS` accepts a comma-separated list of exact HTTP or HTTPS origins.
-Do not use wildcard origins with credentialed requests.
+- Authentication middleware for private routes
+- Role authorization for Donor, NGO, and Admin operations
+- Ownership checks for private resources
+- Account-status checks for suspended users
+- NGO approval required before publishing requirements
+- Required Admin reasons plus audit logs for sensitive actions
 
-## Deployment Requirements
+### Request and browser security
 
-- Terminate TLS/HTTPS at the hosting platform or trusted reverse proxy.
-- Serve the bundled frontend and API from the same origin using the production
-  container.
-- If truly cross-site hosting is unavoidable, redesign cookies and CSRF defence
-  together; do not simply change SameSite to None.
-- Set `TRUST_PROXY_HOPS` only to the verified number of proxy hops.
-- Use a managed PostgreSQL database with encrypted connections, backups, and
-  restricted credentials.
-- Configure the implemented private object-storage adapter with a durable
-  S3-compatible bucket.
-- Serve private files only through authenticated application handlers or
-  short-lived signed URLs.
-- Configure log collection without recording passwords, raw session tokens,
-  cookies, database URLs, or uploaded document contents.
-- Configure process restart and health monitoring.
-- Run migrations using `prisma migrate deploy`, never `migrate dev`, in
-  production.
-- Create the Admin account through protected deployment secrets and remove the
-  secrets after creation if the platform permits it.
+- Helmet response headers
+- Express `X-Powered-By` disabled
+- Exact credentialed CORS allowlist
+- Unsafe cross-origin request rejection
+- 100 KB JSON request-body limit
+- Zod validation and centralized safe errors
+- General API, login, and upload-specific rate limits
+- Trusted-proxy configuration fixed to the known reverse-proxy topology
 
-## Dependency Audit Status
+### Private file security
 
-Prisma, Prisma Client, and the PostgreSQL adapter were upgraded together to
-7.9.0. Current frontend and backend audits both report zero vulnerabilities.
+- Private S3 bucket
+- EC2 IAM role instead of long-lived AWS access keys
+- PDF/JPEG/PNG MIME and magic-byte validation
+- Five MB and one-file-per-request limits
+- Random server-generated storage keys
+- Authentication and authorization before private retrieval
+- `Cache-Control: no-store` on sensitive responses
 
-## Verification Results
+### Runtime security
 
-- Backend: 61 tests passing across 8 files
-- Frontend: 13 tests passing across 5 files
-- Backend ESLint: passing
-- Frontend ESLint: passing
-- Vite production build: passing
-- Test fixture and uploaded-file cleanup: passing
+- Multi-stage Docker image
+- Non-root Node process
+- `no-new-privileges` on Compose services
+- Internal database and application ports are not publicly exposed
+- Only Caddy publishes ports 80 and 443
+- Automatic HTTPS through Caddy
+- Container health checks and restart policies
+- Rotating JSON logs
+- Graceful HTTP and Prisma shutdown
+- EC2 IAM instance role with scoped S3 access
 
-## External Launch Configuration Still Required
+## Verified Results
 
-- Provision managed PostgreSQL and a private S3-compatible bucket.
-- Connect the Docker image to an HTTPS domain.
-- Set production secrets and the verified reverse-proxy hop count.
-- Enable database backups, centralized logs, uptime monitoring, and alerts.
-- Rehearse a restore and run the production checklist in `DEPLOYMENT.md`.
+- 61 backend tests and 13 frontend tests pass
+- Backend and frontend ESLint pass
+- Vite production build passes
+- Production application and database health endpoints pass
+- Custom-domain HTTPS works
+- Production Admin authentication works
+- Current frontend and backend dependency audits reported zero vulnerabilities
+  at the last application security review
+
+Dependency status can change; rerun audits before important releases.
+
+## Current Operational Risks
+
+### Single-server database
+
+PostgreSQL and the application share one EC2 instance. An instance or volume
+failure can affect both. The prepared S3 backup process must be activated and
+tested. A mature deployment should use managed PostgreSQL with automated
+backups and high availability.
+
+### Backup not yet verified
+
+Backup scripts and systemd units are committed, but the production timer,
+S3 retention rule, and restore rehearsal remain pending.
+
+### One application replica
+
+The in-memory rate limiter works correctly for one replica. Multiple replicas
+would need a shared store such as Redis.
+
+### Manual deployment
+
+Manual deployment reduces automation risk while learning, but it can cause
+inconsistent steps. The next improvement is immutable image deployment through
+GitHub OIDC and AWS Systems Manager with health checks and rollback.
+
+### Monitoring
+
+Docker health checks are local. External uptime monitoring and alerts still
+need to be configured.
+
+### EC2 administrative permissions
+
+The deployment IAM user has broad AdministratorAccess for learning/setup. For
+long-term use, replace it with least-privilege roles. Keep MFA enabled and avoid
+root-user daily activity.
+
+## Secret-Handling Rules
+
+- Never commit `.env`, `.env.production`, passwords, tokens, or access keys.
+- Never paste a production secret into documentation, Git history, screenshots,
+  issue trackers, or chat.
+- Prefer IAM roles and temporary credentials.
+- Keep `.env.production` permission at `600`.
+- Remove temporary Admin bootstrap secrets after the account is created.
+- Rotate a secret immediately if it is exposed.
+- Do not log cookies, raw sessions, database URLs, or private document content.
+
+## Production Security Checklist
+
+- [x] HTTPS custom domain
+- [x] Private database network exposure
+- [x] Private S3 bucket
+- [x] IAM role instead of server access keys
+- [x] Secure production cookies
+- [x] Health checks and restart policies
+- [x] Log rotation
+- [x] Automated application tests
+- [ ] Daily off-instance database backups verified
+- [ ] Backup lifecycle retention configured
+- [ ] Restore rehearsal completed
+- [ ] External uptime monitor and alert configured
+- [ ] Least-privilege deployment role
+- [ ] Automated release health check and rollback
+
+## Incident Basics
+
+If the application fails:
+
+1. Check `docker compose ... ps`.
+2. Inspect application, database, and Caddy logs without exposing secrets.
+3. Test local `/health` and `/health/database`.
+4. If a new release caused failure, deploy the previous SHA-tagged image.
+5. If data is damaged, stop writes and restore only a verified backup.
+6. Record the cause, actions, and prevention step.
+
+Use the exact commands in `DEPLOYMENT.md`.
