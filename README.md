@@ -2,7 +2,10 @@
 
 > Giving with trust. Creating impact.
 
-[Live application](https://daanova.live) ·
+## 🌐 Live Demo
+
+### **[Open Daanova Live →](https://daanova.live)**
+
 [Documentation](./project-docs/00_START_HERE.md) ·
 [Deployment runbook](./DEPLOYMENT.md) ·
 [Interview guide](./project-docs/12_INTERVIEW_GUIDE.md)
